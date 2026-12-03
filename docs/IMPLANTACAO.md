@@ -61,8 +61,19 @@ hibernação para quem esperou meio segundo só cria dúvida.
 uma medição, não de preferência. Use o [cron-job.org](https://cron-job.org) ou
 o [UptimeRobot](https://uptimerobot.com), os dois gratuitos: aponte para
 `https://vitrine-bauru-api.onrender.com/api/vivo` a cada cinco minutos, método
-GET, e pronto. Não use `/actuator/health`: ele consulta o banco e mantém o
-Postgres do Neon acordado o dia inteiro, o que queimou a cota em 08/09/2026.
+GET, **só de segunda a sexta, das 8h às 20h de Brasília** (o cron-job.org
+deixa escolher dias e horas). Não use `/actuator/health`: ele consulta o banco
+a cada chamada.
+
+**Por que a janela, e não 24 horas (medido em 03/12/2026).** Enquanto a API
+está acordada, o publicador do outbox consulta o banco a cada 500 ms, e o
+Postgres do Neon só dorme depois de cinco minutos sem consulta. Então o banco
+fica acordado exatamente o mesmo tempo que a API. A máquina do Neon é de 0,25
+CU e o plano gratuito dá 100 CU-hora por projeto no mês: 24 horas por dia
+consomem cerca de 186 e esgotam a cota na metade do mês. Foi o que aconteceu
+em outubro. A demonstração passou para um Postgres gratuito do Render, que
+expira em 30 dias, e caiu em 28/11. Na janela de dias úteis são cerca de 280
+horas e 70 CU-hora, com folga para visitas fora dela.
 
 **Por que não bastou o GitHub Actions.** O
 `.github/workflows/manter-api-acordada.yml` pede execução a cada dez minutos.
@@ -79,11 +90,9 @@ quando. O que não dá é depender só dele.
 
 **A conta de horas, que vale para qualquer um dos dois:** o ping consome as
 mesmas horas de instância que ele protege. A cota gratuita é de 750 horas por
-mês e um mês de 31 dias tem 744, então 24 horas por dia cabe com seis horas de
-margem e nada mais. Como a cota é da conta inteira, **enquanto o serviço ficar
-acordado o tempo todo não dá para manter um segundo serviço web gratuito no
-Render**: os dois somados estouram o limite e ambos param até virar o mês. Se
-precisar de outro serviço, limite o monitor ao horário útil.
+mês, e a janela de dias úteis usa cerca de 280. Isso também deixa espaço para
+um segundo serviço web gratuito na mesma conta do Render, o que não cabia com
+a API acordada 24 horas.
 
 ## Por que a API não vai para a Vercel
 
