@@ -89,7 +89,8 @@ export function PaginaDaLoja() {
                 origem="PAGINA_DA_LOJA"
               />
               <p className="text-sm text-concreto mt-2">
-                {loja.telefoneWhatsapp} · a conversa acontece direto com o empreendedor
+                {loja.telefoneWhatsapp && `${loja.telefoneWhatsapp} · `}
+                a conversa acontece direto com o empreendedor
               </p>
             </div>
           </div>

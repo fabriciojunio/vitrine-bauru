@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { avisarContato, BASE_DA_API } from '@/lib/api';
+import { modoExemplo } from '@/lib/exemplo';
 
 /**
  * O botão que fecha o fluxo do produto.
@@ -31,6 +32,15 @@ export function BotaoDeWhatsapp({
   className?: string;
 }) {
   const [avisado, setAvisado] = useState(false);
+
+  // Loja de exemplo não tem telefone: um número inventado pode ser de alguém.
+  if (modoExemplo.emUso()) {
+    return (
+      <p className={`botao botao-neutro w-full ${className}`}>
+        Aqui abre o WhatsApp da loja
+      </p>
+    );
+  }
 
   const numero = `55${telefone.replace(/\D/g, '')}`;
   const mensagem = nomeDoProduto
