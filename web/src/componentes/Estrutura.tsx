@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
+import { modoExemplo } from '@/lib/exemplo';
 import { useSessao } from '@/lib/sessao';
 import { Arco } from './Basicos';
 
@@ -178,6 +179,20 @@ export function Rodape() {
  * que não existe.
  */
 export function FaixaDeDemonstracao({ ativa }: { ativa: boolean }) {
+  const comExemplo = useSyncExternalStore(modoExemplo.assinar, modoExemplo.emUso);
+
+  if (comExemplo) {
+    return (
+      <div
+        role="status"
+        className="bg-sinal border-b border-borda px-4 py-1.5 text-center text-sm font-semibold"
+      >
+        O servidor não respondeu. Você está vendo lojas e produtos de exemplo; entrar e cadastrar
+        voltam quando ele estiver no ar.
+      </div>
+    );
+  }
+
   if (!ativa) {
     return null;
   }

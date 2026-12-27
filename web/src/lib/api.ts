@@ -16,9 +16,17 @@
  * original. Sem esse retry, o painel deslogaria sozinho a cada quinze minutos.
  */
 
+import { modoExemplo, responderComExemplo } from './exemplo';
 import type { Sessao } from './tipos';
 
 export const BASE_DA_API = import.meta.env.VITE_API_URL ?? '';
+
+/**
+ * Quanto a vitrine pública espera antes de recorrer aos dados de exemplo. O
+ * servidor da hospedagem gratuita leva até um minuto para acordar, e ninguém
+ * espera isso olhando para uma tela vazia.
+ */
+const ESPERA_DA_DEMONSTRACAO_MS = 5_000;
 
 const CHAVE_DA_RENOVACAO = 'vitrine.renovacao';
 
@@ -156,7 +164,51 @@ export async function renovarSessao(): Promise<Sessao | null> {
   return renovacaoEmAndamento;
 }
 
+/**
+ * Faz uma chamada à API e devolve o corpo da resposta.
+ *
+ * Na demonstração publicada, uma consulta da vitrine que não consegue falar
+ * com o servidor é respondida com os dados de exemplo, e a faixa no topo da
+ * página avisa. Depois da primeira falha as próximas nem tentam o servidor:
+ * misturar loja de exemplo com loja do banco na mesma visita confundiria mais
+ * do que ajudaria. Recarregar a página tenta de novo.
+ */
 export async function chamar<T>(caminho: string, opcoes: OpcoesDaChamada = {}): Promise<T> {
+  const consultaDaVitrine =
+    modoExemplo.permitido() &&
+    (opcoes.metodo ?? 'GET') === 'GET' &&
+    caminho.startsWith('/api/busca/');
+
+  if (!consultaDaVitrine) {
+    return chamarServidor<T>(caminho, opcoes);
+  }
+
+  let falha: unknown;
+  if (!modoExemplo.emUso()) {
+    try {
+      return await chamarServidor<T>(caminho, opcoes, ESPERA_DA_DEMONSTRACAO_MS);
+    } catch (erro) {
+      falha = erro;
+      const servidorForaDoAr = erro instanceof ErroDaApi && (erro.status === 0 || erro.status >= 500);
+      if (!servidorForaDoAr) {
+        throw erro;
+      }
+      modoExemplo.definir(true);
+    }
+  }
+
+  const exemplo = await responderComExemplo(caminho);
+  if (exemplo === null) {
+    throw falha ?? new ErroDaApi(404, 'Não encontramos o que você procura.');
+  }
+  return exemplo as T;
+}
+
+async function chamarServidor<T>(
+  caminho: string,
+  opcoes: OpcoesDaChamada,
+  esperaEmMs?: number,
+): Promise<T> {
   const executar = async (): Promise<Response> => {
     const cabecalhos: Record<string, string> = {};
 
@@ -172,6 +224,7 @@ export async function chamar<T>(caminho: string, opcoes: OpcoesDaChamada = {}): 
       method: opcoes.metodo ?? 'GET',
       headers: cabecalhos,
       body: opcoes.arquivo ?? (opcoes.corpo !== undefined ? JSON.stringify(opcoes.corpo) : undefined),
+      signal: esperaEmMs ? AbortSignal.timeout(esperaEmMs) : undefined,
     });
   };
 
@@ -230,6 +283,9 @@ export function avisarContato(dados: {
   nomeDoProduto?: string;
   origem: 'PAGINA_DO_PRODUTO' | 'PAGINA_DA_LOJA' | 'RESULTADO_DA_BUSCA';
 }): void {
+  if (modoExemplo.emUso()) {
+    return;
+  }
   try {
     fetch(`${BASE_DA_API}/api/busca/contatos`, {
       method: 'POST',

@@ -1,0 +1,390 @@
+{
+  "lojas": [
+    {
+      "id": "d0000000-0000-4000-8000-100000000001",
+      "nomeDoNegocio": "Doces da Lourdes",
+      "apelidoNaUrl": "doces-da-lourdes",
+      "descricao": "Bolo de pote, brigadeiro e torta salgada por encomenda. Faço há 12 anos, sempre com receita de família. Encomendas com 24h de antecedência.",
+      "categoria": "Alimentação",
+      "bairro": "Vila Cardia"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000002",
+      "nomeDoNegocio": "Marcenaria Irmãos Pereira",
+      "apelidoNaUrl": "marcenaria-irmaos-pereira",
+      "descricao": "Móveis sob medida em madeira maciça e MDF. Fazemos projeto, montagem e reparo. Orçamento sem compromisso na sua casa.",
+      "categoria": "Casa e construção",
+      "bairro": "Jardim Europa"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000003",
+      "nomeDoNegocio": "Ateliê Fio de Prosa",
+      "apelidoNaUrl": "atelie-fio-de-prosa",
+      "descricao": "Crochê e tricô feitos à mão: mantas, tapetes, roupinha de bebê e peças sob encomenda na cor que você quiser.",
+      "categoria": "Artesanato",
+      "bairro": "Vila Falcão"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000004",
+      "nomeDoNegocio": "Studio Nara Cabelo e Estética",
+      "apelidoNaUrl": "studio-nara-cabelo-e-estetica",
+      "descricao": "Corte, coloração, escova e design de sobrancelha. Atendimento com hora marcada, de terça a sábado.",
+      "categoria": "Beleza e bem-estar",
+      "bairro": "Jardim Estoril"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000005",
+      "nomeDoNegocio": "Conserta Tudo Eletro",
+      "apelidoNaUrl": "conserta-tudo-eletro",
+      "descricao": "Conserto de máquina de lavar, geladeira, micro-ondas e fogão. Vou até sua casa. Orçamento na hora e garantia de 90 dias.",
+      "categoria": "Assistência técnica",
+      "bairro": "Núcleo Habitacional Mary Dota"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000006",
+      "nomeDoNegocio": "Sabor da Roça Marmitas",
+      "apelidoNaUrl": "sabor-da-roca-marmitas",
+      "descricao": "Marmita caseira congelada e do dia. Comida de verdade, arroz, feijão, mistura e salada. Entrego na região.",
+      "categoria": "Alimentação",
+      "bairro": "Vila Independência"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000007",
+      "nomeDoNegocio": "Pet Amigo Banho e Tosa",
+      "apelidoNaUrl": "pet-amigo-banho-e-tosa",
+      "descricao": "Banho, tosa higiênica e tosa na tesoura. Levo e trago no bairro sem custo. Ambiente calmo, sem gaiola de espera.",
+      "categoria": "Pet",
+      "bairro": "Jardim Brasil"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000008",
+      "nomeDoNegocio": "Reforço Escolar Dona Ivone",
+      "apelidoNaUrl": "reforco-escolar-dona-ivone",
+      "descricao": "Reforço de matemática e português do 1º ao 9º ano. Aula em grupo pequeno ou individual. Professora aposentada da rede municipal.",
+      "categoria": "Educação e aulas",
+      "bairro": "Vila Universitária"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000009",
+      "nomeDoNegocio": "Bicicletaria do Zé",
+      "apelidoNaUrl": "bicicletaria-do-ze",
+      "descricao": "Conserto de bicicleta, troca de câmara, regulagem de marcha e freio. Serviço rápido, na hora, enquanto você espera.",
+      "categoria": "Serviços gerais",
+      "bairro": "Vila Seabra"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000010",
+      "nomeDoNegocio": "Costura e Cia Reformas de Roupa",
+      "apelidoNaUrl": "costura-e-cia-reformas-de-roupa",
+      "descricao": "Ajuste de roupa, troca de zíper, barra e reforma de vestido de festa. Trabalho com peça delicada e alfaiataria.",
+      "categoria": "Moda e acessórios",
+      "bairro": "Centro"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000011",
+      "nomeDoNegocio": "Festa Boa Locação",
+      "apelidoNaUrl": "festa-boa-locacao",
+      "descricao": "Aluguel de mesa, cadeira, toalha e kit de festa infantil. Entrega e retirada inclusas em Bauru.",
+      "categoria": "Eventos e festas",
+      "bairro": "Parque Vista Alegre"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-100000000012",
+      "nomeDoNegocio": "Auto Elétrica Central",
+      "apelidoNaUrl": "auto-eletrica-central",
+      "descricao": "Auto elétrica, bateria, alternador e instalação de som. Atendimento de segunda a sábado, com socorro na região central.",
+      "categoria": "Automotivo",
+      "bairro": "Distrito Industrial"
+    }
+  ],
+  "produtos": [
+    {
+      "id": "d0000000-0000-4000-8000-300000000001",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000001",
+      "nome": "Bolo de pote",
+      "descricao": "Massa de chocolate com recheio de brigadeiro. Pote de 250ml.",
+      "precoEmCentavos": 1200,
+      "categoria": "Alimentação"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000002",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000001",
+      "nome": "Cento de brigadeiro gourmet",
+      "descricao": "Sabores: tradicional, ninho, churros e maracujá. Cento fechado ou sortido.",
+      "precoEmCentavos": 9000,
+      "categoria": "Alimentação"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000003",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000001",
+      "nome": "Torta salgada de frango",
+      "descricao": "Serve 8 pessoas. Encomenda com 24h. Massa caseira.",
+      "precoEmCentavos": 6500,
+      "categoria": "Alimentação"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000004",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000001",
+      "nome": "Bolo de aniversário decorado",
+      "descricao": "Decoração combinada por WhatsApp. Preço conforme tamanho e recheio.",
+      "precoEmCentavos": null,
+      "categoria": "Alimentação"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000005",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000002",
+      "nome": "Estante de madeira maciça",
+      "descricao": "Feita sob medida. Preço varia com a madeira e o tamanho do vão.",
+      "precoEmCentavos": null,
+      "categoria": "Casa e construção"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000006",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000002",
+      "nome": "Banco de jardim rústico",
+      "descricao": "Madeira tratada, 1,2m. Pronta entrega.",
+      "precoEmCentavos": 38000,
+      "categoria": "Casa e construção"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000007",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000002",
+      "nome": "Conserto e restauro de móvel antigo",
+      "descricao": "Recuperação de cadeira, mesa e guarda-roupa. Avaliação sem custo.",
+      "precoEmCentavos": null,
+      "categoria": "Casa e construção"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000008",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000003",
+      "nome": "Manta de crochê de casal",
+      "descricao": "Fio antialérgico, na cor que você escolher. Feita em 15 dias.",
+      "precoEmCentavos": 22000,
+      "categoria": "Artesanato"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000009",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000003",
+      "nome": "Tapete oval de barbante",
+      "descricao": "1,00m x 0,60m. Lavável em máquina.",
+      "precoEmCentavos": 8500,
+      "categoria": "Artesanato"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000011",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000004",
+      "nome": "Corte feminino",
+      "descricao": "Corte com lavagem e escova. Hora marcada.",
+      "precoEmCentavos": 6000,
+      "categoria": "Beleza e bem-estar"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000012",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000004",
+      "nome": "Coloração completa",
+      "descricao": "Tinta profissional. Preço a partir de, conforme comprimento.",
+      "precoEmCentavos": 14000,
+      "categoria": "Beleza e bem-estar"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000013",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000004",
+      "nome": "Design de sobrancelha com henna",
+      "descricao": "Duração aproximada de 40 minutos.",
+      "precoEmCentavos": 4500,
+      "categoria": "Beleza e bem-estar"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000014",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000005",
+      "nome": "Conserto de máquina de lavar",
+      "descricao": "Visita, diagnóstico e orçamento. Peça cobrada à parte.",
+      "precoEmCentavos": 12000,
+      "categoria": "Assistência técnica"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000015",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000005",
+      "nome": "Troca de resistência de chuveiro",
+      "descricao": "Atendimento no mesmo dia na região.",
+      "precoEmCentavos": 7000,
+      "categoria": "Assistência técnica"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000016",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000005",
+      "nome": "Reparo de micro-ondas",
+      "descricao": "Garantia de 90 dias no serviço.",
+      "precoEmCentavos": 11000,
+      "categoria": "Assistência técnica"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000017",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000006",
+      "nome": "Marmita do dia",
+      "descricao": "Arroz, feijão, mistura, salada e guarnição. Retirada ou entrega.",
+      "precoEmCentavos": 1800,
+      "categoria": "Alimentação"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000018",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000006",
+      "nome": "Kit 10 marmitas congeladas",
+      "descricao": "Cardápio variado da semana. Entrega às segundas.",
+      "precoEmCentavos": 16000,
+      "categoria": "Alimentação"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000019",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000006",
+      "nome": "Feijoada aos sábados",
+      "descricao": "Porção individual, com couve, farofa e laranja.",
+      "precoEmCentavos": 2800,
+      "categoria": "Alimentação"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000020",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000007",
+      "nome": "Banho e tosa higiênica de porte pequeno",
+      "descricao": "Cachorro até 10kg. Inclui corte de unha e limpeza de ouvido.",
+      "precoEmCentavos": 5500,
+      "categoria": "Pet"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000021",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000007",
+      "nome": "Tosa na tesoura",
+      "descricao": "Para pelagem longa. Agendar com antecedência.",
+      "precoEmCentavos": 9000,
+      "categoria": "Pet"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000022",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000007",
+      "nome": "Leva e traz no bairro",
+      "descricao": "Sem custo para Jardim Brasil e vizinhança.",
+      "precoEmCentavos": 0,
+      "categoria": "Pet"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000023",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000008",
+      "nome": "Reforço de matemática",
+      "descricao": "Aula de 1 hora, individual, do 1º ao 9º ano.",
+      "precoEmCentavos": 5000,
+      "categoria": "Educação e aulas"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000024",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000008",
+      "nome": "Pacote mensal em grupo",
+      "descricao": "Duas aulas por semana, grupo de até 4 alunos.",
+      "precoEmCentavos": 28000,
+      "categoria": "Educação e aulas"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000025",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000008",
+      "nome": "Acompanhamento de dever de casa",
+      "descricao": "Segunda a quinta, das 14h às 16h.",
+      "precoEmCentavos": 22000,
+      "categoria": "Educação e aulas"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000026",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000009",
+      "nome": "Revisão geral da bicicleta",
+      "descricao": "Freio, marcha, corrente e lubrificação.",
+      "precoEmCentavos": 7000,
+      "categoria": "Serviços gerais"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000027",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000009",
+      "nome": "Troca de câmara de ar",
+      "descricao": "Aro 26 ao 29. Serviço na hora.",
+      "precoEmCentavos": 3500,
+      "categoria": "Serviços gerais"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000028",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000009",
+      "nome": "Montagem de bicicleta nova",
+      "descricao": "Para bicicleta comprada pela internet.",
+      "precoEmCentavos": 9000,
+      "categoria": "Serviços gerais"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000029",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000010",
+      "nome": "Barra de calça",
+      "descricao": "Comum ou original. Fica pronta em 2 dias.",
+      "precoEmCentavos": 2500,
+      "categoria": "Moda e acessórios"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000030",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000010",
+      "nome": "Troca de zíper de jaqueta",
+      "descricao": "Zíper reforçado incluso.",
+      "precoEmCentavos": 4500,
+      "categoria": "Moda e acessórios"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000031",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000010",
+      "nome": "Ajuste de vestido de festa",
+      "descricao": "Prova marcada. Preço conforme a peça.",
+      "precoEmCentavos": null,
+      "categoria": "Moda e acessórios"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000032",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000011",
+      "nome": "Kit mesa e 4 cadeiras",
+      "descricao": "Diária. Entrega e retirada inclusas.",
+      "precoEmCentavos": 3000,
+      "categoria": "Eventos e festas"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000033",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000011",
+      "nome": "Kit festa infantil",
+      "descricao": "Mesa decorada, 6 mesas de convidado e 24 cadeiras.",
+      "precoEmCentavos": 28000,
+      "categoria": "Eventos e festas"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000034",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000011",
+      "nome": "Toalha de mesa lavada e passada",
+      "descricao": "Diversas cores. Diária por unidade.",
+      "precoEmCentavos": 1200,
+      "categoria": "Eventos e festas"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000035",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000012",
+      "nome": "Troca de bateria",
+      "descricao": "Mão de obra. Bateria cobrada à parte.",
+      "precoEmCentavos": 6000,
+      "categoria": "Automotivo"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000036",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000012",
+      "nome": "Revisão de alternador",
+      "descricao": "Teste, limpeza e troca de escova.",
+      "precoEmCentavos": 18000,
+      "categoria": "Automotivo"
+    },
+    {
+      "id": "d0000000-0000-4000-8000-300000000037",
+      "empreendedorId": "d0000000-0000-4000-8000-100000000012",
+      "nome": "Instalação de som automotivo",
+      "descricao": "Rádio, alto-falante e módulo. Orçamento na hora.",
+      "precoEmCentavos": null,
+      "categoria": "Automotivo"
+    }
+  ]
+}

@@ -187,11 +187,17 @@ Ou pelo painel: **Add New > Project**, escolha o repositório, e configure:
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
 
-E uma variável de ambiente:
+E as variáveis de ambiente:
 
 | Variável | Valor |
 |---|---|
 | `VITE_API_URL` | `https://vitrine-bauru-api.onrender.com` |
+| `VITE_DADOS_DE_EXEMPLO` | `true`, só na demonstração |
+
+Com `VITE_DADOS_DE_EXEMPLO=true`, a vitrine pública mostra as lojas fictícias da
+demonstração quando o servidor não responde em cinco segundos, com um aviso no
+topo da página. **Não ligue isso num ambiente com lojas de verdade**: o
+visitante veria loja inventada no lugar da real.
 
 Depois do primeiro deploy, volte ao Render e troque `ORIGENS_PERMITIDAS` para o
 endereço que a Vercel deu (algo como `https://vitrine-bauru.vercel.app`). Sem
