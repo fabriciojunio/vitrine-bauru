@@ -1,4 +1,6 @@
 version: 2
+# Limite zero: atualização de rotina entra pela homologação, em lote e com a
+# suíte inteira. Correção de vulnerabilidade não usa este limite e continua vindo.
 updates:
   # Versão nova só é proposta depois de 7 dias, quando um pacote comprometido
   # costuma já ter sido retirado do repositório público.
@@ -6,6 +8,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
     # Menor e correção vão num PR só por ecossistema. Um PR por pacote estourou
     # o limite diário de deploys da Vercel em 05/11/2026.
     groups:
@@ -27,6 +30,7 @@ updates:
     directory: "/web"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
     # Menor e correção vão num PR só por ecossistema. Um PR por pacote estourou
     # o limite diário de deploys da Vercel em 05/11/2026.
     groups:
@@ -45,6 +49,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
     # Menor e correção vão num PR só por ecossistema. Um PR por pacote estourou
     # o limite diário de deploys da Vercel em 05/11/2026.
     groups:
@@ -66,6 +71,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
     # Menor e correção vão num PR só por ecossistema. Um PR por pacote estourou
     # o limite diário de deploys da Vercel em 05/11/2026.
     groups:
