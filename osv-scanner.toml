@@ -1,16 +1,70 @@
-# Falhas aceitas com prazo. Vencido o ignoreUntil, o OSV volta a reprovar o CI.
+# Falhas aceitas com prazo. Vencido o prazo, o OSV volta a reprovar o CI.
 #
-# As duas do Spring Framework só têm correção no 7.0.9, que exige o Spring
-# Boot 4. Nenhuma se aplica a este projeto: a API é só @RestController, não
-# renderiza view, não usa XsltView e não usa Server-Sent Events. A correção de
-# verdade é a migração para o Boot 4, que fica para a próxima revisão.
+# Todas foram conferidas no código em 27/12/2026: cada uma exige um recurso que
+# este projeto não usa. As do Spring só têm correção aberta na linha 7, que
+# exige o Spring Boot 4. A correção de verdade é essa migração.
 
 [[IgnoredVulns]]
 id = "GHSA-j9f9-w8pj-32f8"
-ignoreUntil = 2027-01-28
+effectiveUntil = 2027-01-28
 reason = "CVE-2026-47890: exige SSE com fragmentos de view; o projeto não usa SSE nem view."
 
 [[IgnoredVulns]]
 id = "GHSA-pc63-qcmh-9cmg"
-ignoreUntil = 2027-01-28
+effectiveUntil = 2027-01-28
 reason = "CVE-2026-47884: exige XsltView; o projeto não renderiza view nenhuma."
+
+[[IgnoredVulns]]
+id = "GHSA-cqhh-73qg-8434"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-59313: exige SSE pelo framework funcional; nenhum serviço emite SSE."
+
+[[IgnoredVulns]]
+id = "GHSA-53cv-4frm-9p27"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-47889: exige WebFlux com Jetty; todos os serviços são MVC com Tomcat."
+
+[[IgnoredVulns]]
+id = "GHSA-549f-4rpc-3rw9"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-59281: exige erro de formulário renderizado em HTML; a API só responde JSON."
+
+[[IgnoredVulns]]
+id = "GHSA-96vf-qc2m-7q49"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-59282: exige objeto montado por caminho de propriedade vindo da requisição; a API só recebe JSON e parâmetros simples."
+
+[[IgnoredVulns]]
+id = "GHSA-jvvm-h938-83p5"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-59273: exige ELRequestMatcher; não é usado."
+
+[[IgnoredVulns]]
+id = "GHSA-vj7f-9q44-g5xv"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-59276: comparação de segredos dentro do Spring Security; a senha usa BCrypt e o token é conferido pelo JJWT."
+
+[[IgnoredVulns]]
+id = "GHSA-qrf8-rpgm-gx6r"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-59414: exige EndpointRequest ou PathRequest nas regras de acesso; não são usados."
+
+[[IgnoredVulns]]
+id = "GHSA-9w5v-hq8q-c6h7"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-59284: exige /actuator/env com escrita; só health, info e métricas ficam expostos."
+
+[[IgnoredVulns]]
+id = "GHSA-j78m-9g88-c867"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-142242: exige aceitar token cifrado (JWE); o projeto só confere assinatura. Sem versão corrigida."
+
+[[IgnoredVulns]]
+id = "GHSA-7xcv-9qfj-9q57"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-111115: atinge o servidor Kafka, e aqui só entra a biblioteca de cliente."
+
+[[IgnoredVulns]]
+id = "GHSA-ppj6-m59w-vr92"
+effectiveUntil = 2027-01-28
+reason = "CVE-2026-111108: atinge o servidor Kafka, e aqui só entra a biblioteca de cliente."
