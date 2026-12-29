@@ -34,7 +34,7 @@
     <aws-sdk.version>2.61.1</aws-sdk.version>
     <springdoc.version>2.10.2</springdoc.version>
     <resilience4j.version>2.4.0</resilience4j.version>
-    <jjwt.version>0.13.0</jjwt.version>
+    <nimbus-jose-jwt.version>10.11.1</nimbus-jose-jwt.version>
     <bucket4j.version>8.23.0</bucket4j.version>
     <jsoup.version>1.24.1</jsoup.version>
     <archunit.version>1.5.1</archunit.version>
@@ -212,21 +212,9 @@
         <version>${resilience4j.version}</version>
       </dependency>
       <dependency>
-        <groupId>io.jsonwebtoken</groupId>
-        <artifactId>jjwt-api</artifactId>
-        <version>${jjwt.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>io.jsonwebtoken</groupId>
-        <artifactId>jjwt-impl</artifactId>
-        <version>${jjwt.version}</version>
-        <scope>runtime</scope>
-      </dependency>
-      <dependency>
-        <groupId>io.jsonwebtoken</groupId>
-        <artifactId>jjwt-jackson</artifactId>
-        <version>${jjwt.version}</version>
-        <scope>runtime</scope>
+        <groupId>com.nimbusds</groupId>
+        <artifactId>nimbus-jose-jwt</artifactId>
+        <version>${nimbus-jose-jwt.version}</version>
       </dependency>
       <dependency>
         <groupId>com.bucket4j</groupId>
