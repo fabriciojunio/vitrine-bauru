@@ -42,7 +42,7 @@ reason = "CVE-2026-59273: exige ELRequestMatcher; não é usado."
 [[IgnoredVulns]]
 id = "GHSA-vj7f-9q44-g5xv"
 effectiveUntil = 2027-01-28
-reason = "CVE-2026-59276: comparação de segredos dentro do Spring Security; a senha usa BCrypt e o token é conferido pelo JJWT."
+reason = "CVE-2026-59276: comparação de segredos dentro do Spring Security; a senha usa BCrypt e o token é conferido pelo nimbus-jose-jwt."
 
 [[IgnoredVulns]]
 id = "GHSA-qrf8-rpgm-gx6r"
@@ -53,11 +53,6 @@ reason = "CVE-2026-59414: exige EndpointRequest ou PathRequest nas regras de ace
 id = "GHSA-9w5v-hq8q-c6h7"
 effectiveUntil = 2027-01-28
 reason = "CVE-2026-59284: exige /actuator/env com escrita; só health, info e métricas ficam expostos."
-
-[[IgnoredVulns]]
-id = "GHSA-j78m-9g88-c867"
-effectiveUntil = 2027-01-28
-reason = "CVE-2026-142242: exige aceitar token cifrado (JWE); o projeto só confere assinatura. Sem versão corrigida."
 
 [[IgnoredVulns]]
 id = "GHSA-7xcv-9qfj-9q57"

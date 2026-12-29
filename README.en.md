@@ -85,7 +85,7 @@ attribute.
 ## Stack
 
 **Back end.** Spring Boot 3.5, Spring Security, Spring Data JPA, Spring Cloud Gateway, Flyway,
-PostgreSQL, Kafka, AWS SDK v2 for SNS and SQS, jjwt, Bucket4j for rate limiting.
+PostgreSQL, Kafka, AWS SDK v2 for SNS and SQS, nimbus-jose-jwt, Bucket4j for rate limiting.
 
 **Testing.** JUnit 5, AssertJ, Mockito, ArchUnit, embedded PostgreSQL and embedded Kafka, plus
 Playwright end to end.

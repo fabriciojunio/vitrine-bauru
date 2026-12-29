@@ -1,5 +1,12 @@
 package br.com.vitrinebauru.plataforma.seguranca;
 
+import com.nimbusds.jose.JOSEException;
+import com.nimbusds.jose.JWSAlgorithm;
+import com.nimbusds.jose.JWSHeader;
+import com.nimbusds.jose.crypto.MACSigner;
+import com.nimbusds.jwt.JWTClaimsSet;
+import com.nimbusds.jwt.PlainJWT;
+import com.nimbusds.jwt.SignedJWT;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -7,6 +14,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -16,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @DisplayName("Emissor de token")
 class EmissorDeTokenTest {
 
-    private static final String SEGREDO = "segredo-de-teste-com-mais-de-trinta-e-dois-bytes";
+    private static final String SEGREDO = "segredo-de-teste-com-mais-de-quarenta-e-oito-bytes";
     private static final Instant AGORA = Instant.parse("2026-09-22T12:00:00Z");
 
     private final UUID usuarioId = UUID.randomUUID();
@@ -109,6 +117,34 @@ class EmissorDeTokenTest {
         assertThat(emissor.ler("")).isEmpty();
         assertThat(emissor.ler("nao-e-token")).isEmpty();
         assertThat(emissor.ler("a.b.c")).isEmpty();
+    }
+
+    @Test
+    @DisplayName("recusa token sem assinatura (alg none)")
+    void recusaSemAssinatura() {
+        assertThat(emissorEm(AGORA, SEGREDO).ler(new PlainJWT(campos("vitrine-bauru")).serialize())).isEmpty();
+    }
+
+    @Test
+    @DisplayName("recusa outro emissor e outro algoritmo, mesmo com o segredo certo")
+    void recusaOutroEmissorOuAlgoritmo() throws JOSEException {
+        var emissor = emissorEm(AGORA, SEGREDO);
+
+        assertThat(emissor.ler(assinado(JWSAlgorithm.HS256, campos("vitrine-bauru")))).isPresent();
+        assertThat(emissor.ler(assinado(JWSAlgorithm.HS256, campos("outro-sistema")))).isEmpty();
+        assertThat(emissor.ler(assinado(JWSAlgorithm.HS384, campos("vitrine-bauru")))).isEmpty();
+    }
+
+    private JWTClaimsSet campos(String emissor) {
+        return new JWTClaimsSet.Builder().issuer(emissor).subject(usuarioId.toString())
+                .claim("email", "lourdes@exemplo.com").claim("papel", Papel.EMPREENDEDOR.name())
+                .expirationTime(Date.from(AGORA.plusSeconds(60))).build();
+    }
+
+    private static String assinado(JWSAlgorithm algoritmo, JWTClaimsSet campos) throws JOSEException {
+        var token = new SignedJWT(new JWSHeader(algoritmo), campos);
+        token.sign(new MACSigner(SEGREDO));
+        return token.serialize();
     }
 
     @Test

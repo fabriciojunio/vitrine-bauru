@@ -95,7 +95,7 @@ por catálogo: cada linha resolve um problema que aparece no projeto.
 | Flyway | core + postgresql | migração versionada, uma faixa de versões por serviço |
 | Apache Kafka | via Spring Kafka | tópico por assunto, partição por empreendedor |
 | AWS SDK v2 (SNS e SQS) | 2.46.7 | o adaptador gerenciado: tópico por assunto, fila por serviço |
-| jjwt | 0.12.6 | emissão e conferência do token de acesso |
+| nimbus-jose-jwt | 10.11.1 | emissão e conferência do token de acesso |
 | Bucket4j | `bucket4j_jdk17-core` | limite de requisições por endereço, em balde de fichas |
 | jsoup | 1.21.1 | sanitização do texto que o empreendedor escreve |
 | Resilience4j | Spring Boot 3 | disjuntor na consulta de CNPJ, que é serviço de terceiro |
